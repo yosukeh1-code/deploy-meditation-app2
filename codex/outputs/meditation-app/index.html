@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stillpoint - Meditation Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Meditation Studio</p>
+          <h1>Stillpoint</h1>
+          <p class="subhead">
+            Short, guided sessions for calm focus. Choose a length, a breath, and
+            begin.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-label">Today</span>
+            <span class="stat-value" id="todayMinutes">0 min</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Sessions</span>
+            <span class="stat-value" id="sessionCount">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Last</span>
+            <span class="stat-value" id="lastSession">--</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel controls" aria-label="Meditation controls">
+          <h2>Session</h2>
+
+          <div class="field">
+            <label>Duration</label>
+            <div class="pill-row" id="durationPills">
+              <button class="pill" data-min="3">3 min</button>
+              <button class="pill" data-min="5">5 min</button>
+              <button class="pill" data-min="10">10 min</button>
+              <button class="pill" data-min="15">15 min</button>
+              <button class="pill" data-min="20">20 min</button>
+            </div>
+            <div class="custom-row">
+              <input
+                type="number"
+                id="customMinutes"
+                min="1"
+                max="90"
+                value="10"
+              />
+              <button class="ghost" id="applyCustom">Set custom</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Breathing</label>
+            <div class="select-row">
+              <select id="patternSelect">
+                <option value="box">Box 4-4-4-4</option>
+                <option value="coherent">Coherent 5-5</option>
+                <option value="478">4-7-8</option>
+                <option value="grounding">Grounding 6-2-8</option>
+              </select>
+              <label class="toggle">
+                <input type="checkbox" id="breathOn" checked />
+                <span>Guide me</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Breath Count Support</label>
+            <div class="select-row count-row">
+              <label class="toggle">
+                <input type="checkbox" id="countSupportOn" checked />
+                <span>Enable counting</span>
+              </label>
+              <select id="countMode">
+                <option value="inhale">On inhale</option>
+                <option value="exhale">On exhale</option>
+                <option value="cycle">Per full cycle</option>
+              </select>
+            </div>
+            <div class="custom-row">
+              <input
+                type="number"
+                id="targetBreaths"
+                min="1"
+                max="300"
+                value="30"
+              />
+              <span class="inline-helper">Target breaths</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Intention (optional)</label>
+            <input
+              type="text"
+              id="intention"
+              placeholder="Example: soften shoulders"
+            />
+          </div>
+
+          <div class="field">
+            <label>Sound</label>
+            <div class="sound-row">
+              <label class="toggle">
+                <input type="checkbox" id="bellOn" checked />
+                <span>Bell at start/end</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="toneOn" />
+                <span>Focus tone</span>
+              </label>
+              <div class="range-row">
+                <span class="range-label">Volume</span>
+                <input type="range" id="toneVolume" min="0" max="100" value="30" />
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="startBtn">Start</button>
+            <button class="ghost" id="pauseBtn">Pause</button>
+            <button class="ghost" id="resetBtn">Reset</button>
+          </div>
+
+          <div class="progress">
+            <svg class="progress-ring" width="160" height="160" aria-hidden="true">
+              <circle
+                class="progress-ring__bg"
+                stroke-width="10"
+                r="66"
+                cx="80"
+                cy="80"
+              ></circle>
+              <circle
+                class="progress-ring__circle"
+                stroke-width="10"
+                r="66"
+                cx="80"
+                cy="80"
+              ></circle>
+            </svg>
+            <div class="progress-readout">
+              <div class="time" id="timeLeft">10:00</div>
+              <div class="phase" id="phaseLabel">Ready</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel visual" aria-label="Breathing guide">
+          <div class="orb-wrap">
+            <div class="orb" id="orb"></div>
+            <div class="orb-glow"></div>
+          </div>
+          <div class="breath-phase" id="breathPhase">Settle In</div>
+          <p class="guidance" id="guidance">
+            Find a comfortable posture. Let the jaw loosen and shoulders soften.
+          </p>
+
+          <div class="stats-grid">
+            <div>
+              <span class="stat-label">Cycles</span>
+              <span class="stat-value" id="cyclesDone">0</span>
+            </div>
+            <div>
+              <span class="stat-label">Breaths</span>
+              <span class="stat-value" id="breathsDone">0 / 30</span>
+            </div>
+            <div>
+              <span class="stat-label">Pattern</span>
+              <span class="stat-value" id="patternLabel">Box 4-4-4-4</span>
+            </div>
+            <div>
+              <span class="stat-label">State</span>
+              <span class="stat-value" id="sessionState">Idle</span>
+            </div>
+          </div>
+
+          <div class="history">
+            <h3>Recent Sessions</h3>
+            <ul id="historyList" class="history-list">
+              <li>No sessions yet.</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
